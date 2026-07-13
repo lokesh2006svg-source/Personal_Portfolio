@@ -1,0 +1,2857 @@
+/**
+* Template Name: iPortfolio
+* Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
+* Updated: Jun 29 2024 with Bootstrap v5.3.3
+* Author: BootstrapMade.com
+* License: https://bootstrapmade.com/license/
+*/
+
+/*--------------------------------------------------------------
+# Font & Color Variables
+# Help: https://bootstrapmade.com/color-system/
+--------------------------------------------------------------*/
+/* Fonts */
+:root {
+  --default-font: "Roboto",  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --heading-font: "Raleway",  sans-serif;
+  --nav-font: "Poppins",  sans-serif;
+}
+
+/* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
+:root { 
+  --background-color: #ffffff; /* Background color for the entire website, including individual sections */
+  --default-color: #272829; /* Default color used for the majority of the text content across the entire website */
+  --heading-color: #050d18; /* Color for headings, subheadings and title throughout the website */
+  --accent-color: #149ddd; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
+  --surface-color: #ffffff; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
+  --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+}
+
+/* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
+:root {
+  --nav-color: #a8a9b4;  /* The default color of the main navmenu links */
+  --nav-hover-color: #ffffff; /* Applied to main navmenu links when they are hovered over or active */
+  --nav-mobile-background-color: #040b14; /* Used as the background color for mobile navigation menu */
+  --nav-dropdown-background-color: #040b14; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
+  --nav-dropdown-color: #a8a9b4; /* Used for navigation links of the dropdown items in the navigation menu. */
+  --nav-dropdown-hover-color: #ffffff; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+}
+
+/* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
+
+.light-background {
+  --background-color: #f4fafd;
+  --surface-color: #ffffff;
+}
+
+.dark-background {
+  --background-color: #040b14;
+  --default-color: #ffffff;
+  --heading-color: #ffffff;
+  --surface-color: #151f2b;
+  --contrast-color: #ffffff;
+}
+
+/* Smooth scroll */
+:root {
+  scroll-behavior: smooth;
+}
+
+/*--------------------------------------------------------------
+# General Styling & Shared Classes
+--------------------------------------------------------------*/
+body {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  font-family: var(--default-font);
+  font-size: 18px;
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: color-mix(in srgb, var(--accent-color), transparent 25%);
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--heading-color);
+  font-family: var(--heading-font);
+}
+
+/* PHP Email Form Messages
+------------------------------*/
+.php-email-form .error-message {
+  display: none;
+  background: #df1529;
+  color: #ffffff;
+  text-align: left;
+  padding: 15px;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.php-email-form .sent-message {
+  display: none;
+  color: #ffffff;
+  background: #059652;
+  text-align: center;
+  padding: 15px;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.php-email-form .loading {
+  display: none;
+  background: var(--surface-color);
+  text-align: center;
+  padding: 15px;
+  margin-bottom: 24px;
+}
+
+.php-email-form .loading:before {
+  content: "";
+  display: inline-block;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  margin: 0 10px -6px 0;
+  border: 3px solid var(--accent-color);
+  border-top-color: var(--surface-color);
+  animation: php-email-form-loading 1s linear infinite;
+}
+
+@keyframes php-email-form-loading {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Header
+--------------------------------------------------------------*/
+.header {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  padding: 0 15px;
+  width: 300px;
+  transition: all ease-in-out 0.3s;
+  overflow-y: auto;
+  z-index: 997;
+  border-right: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+}
+
+.header .profile-img img {
+  margin: 15px auto;
+  display: block;
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border: 8px solid color-mix(in srgb, var(--default-color), transparent 85%);
+}
+
+.header .logo {
+  line-height: 1;
+  margin-bottom: 15px;
+}
+
+.header .logo img {
+  max-height: 32px;
+  margin-right: 8px;
+}
+
+.header .logo h1 {
+  font-size: 24px;
+  margin: 0;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.header .social-links {
+  margin: 0 0 20px 0;
+}
+
+.header .social-links a {
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--default-color), transparent 90%);
+  color: var(--default-color);
+  margin: 0 2px;
+  border-radius: 50%;
+  text-align: center;
+  width: 40px;
+  height: 40px;
+  transition: 0.3s;
+}
+
+.header .social-links a:hover {
+  color: var(--contrast-color);
+  background: var(--accent-color);
+}
+
+@media (min-width: 1200px) {
+
+  .header~main,
+  .header~#footer {
+    margin-left: 300px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .header {
+    left: -100%;
+  }
+}
+
+.header.header-show {
+  left: 0;
+}
+
+.header .header-toggle {
+  color: var(--contrast-color);
+  background-color: var(--accent-color);
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 9999;
+  transition: background-color 0.3s;
+}
+
+.header .header-toggle:hover {
+  color: var(--contrast-color);
+  background-color: color-mix(in srgb, var(--accent-color) 90%, white 15%);
+}
+
+/*--------------------------------------------------------------
+# Navigation Menu
+--------------------------------------------------------------*/
+.mobile-nav-toggle {
+  display: none;
+}
+
+.navmenu {
+  padding: 0;
+  z-index: 9997;
+}
+
+.navmenu ul {
+  list-style: none;
+  padding: 0 0 20px 0;
+  margin: 0;
+}
+
+.navmenu a,
+.navmenu a:focus {
+  color: var(--nav-color);
+  padding: 15px 10px;
+  font-family: var(--nav-font);
+  font-size: 18px;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  transition: 0.3s;
+  width: 100%;
+}
+
+.navmenu a .navicon,
+.navmenu a:focus .navicon {
+  font-size: 20px;
+  margin-right: 10px;
+}
+
+.navmenu a .toggle-dropdown,
+.navmenu a:focus .toggle-dropdown {
+  font-size: 12px;
+  line-height: 0;
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: 0.3s;
+  flex-shrink: 0;
+  background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
+}
+
+.navmenu a .toggle-dropdown:hover,
+.navmenu a:focus .toggle-dropdown:hover {
+  background-color: var(--accent-color);
+  color: var(--contrast-color);
+}
+
+.navmenu a:hover,
+.navmenu .active,
+.navmenu .active:focus {
+  color: var(--nav-hover-color);
+}
+
+.navmenu a:hover .navicon,
+.navmenu .active .navicon,
+.navmenu .active:focus .navicon {
+  color: var(--accent-color);
+}
+
+.navmenu .active .toggle-dropdown,
+.navmenu .active:focus .toggle-dropdown {
+  background-color: var(--accent-color);
+  color: var(--contrast-color);
+  transform: rotate(180deg);
+}
+
+.navmenu .dropdown {
+  display: block;
+}
+
+.navmenu .dropdown a,
+.navmenu .dropdown a:focus {
+  color: --nav-dropdown-color;
+}
+
+.navmenu .dropdown a:hover,
+.navmenu .dropdown .active,
+.navmenu .dropdown .active:focus {
+  color: var(--nav-dropdown-hover-color);
+}
+
+.navmenu .dropdown ul {
+  position: static;
+  display: none;
+  z-index: 99;
+  padding: 5px 10px;
+  margin: 5px 10px;
+  background-color: var(--nav-dropdown-background-color);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  box-shadow: none;
+  transition: all 0.5s ease-in-out;
+}
+
+.navmenu .dropdown ul ul {
+  background-color: rgba(33, 37, 41, 0.1);
+}
+
+.navmenu .dropdown>.dropdown-active {
+  display: block;
+  background-color: rgba(33, 37, 41, 0.03);
+}
+
+/*--------------------------------------------------------------
+# Global Footer
+--------------------------------------------------------------*/
+.footer {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  font-size: 14px;
+  padding: 40px 0;
+  position: relative;
+  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+}
+
+.footer .copyright p {
+  margin-bottom: 0;
+}
+
+.footer .credits {
+  margin-top: 4px;
+  font-size: 13px;
+  text-align: center;
+}
+
+/*--------------------------------------------------------------
+# Preloader
+--------------------------------------------------------------*/
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  overflow: hidden;
+  background: var(--background-color);
+  transition: all 0.6s ease-out;
+}
+
+#preloader:before {
+  content: "";
+  position: fixed;
+  top: calc(50% - 30px);
+  left: calc(50% - 30px);
+  border: 6px solid #ffffff;
+  border-color: var(--accent-color) transparent var(--accent-color) transparent;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: animate-preloader 1.5s linear infinite;
+}
+
+@keyframes animate-preloader {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/*--------------------------------------------------------------
+# Scroll Top Button
+--------------------------------------------------------------*/
+.scroll-top {
+  position: fixed;
+  visibility: hidden;
+  opacity: 0;
+  right: 15px;
+  bottom: -15px;
+  z-index: 99999;
+  background-color: var(--accent-color);
+  width: 44px;
+  height: 44px;
+  border-radius: 50px;
+  transition: all 0.4s;
+}
+
+.scroll-top i {
+  font-size: 24px;
+  color: var(--contrast-color);
+  line-height: 0;
+}
+
+.scroll-top:hover {
+  background-color: color-mix(in srgb, var(--accent-color), transparent 20%);
+  color: var(--contrast-color);
+}
+
+.scroll-top.active {
+  visibility: visible;
+  opacity: 1;
+  bottom: 15px;
+}
+
+/*--------------------------------------------------------------
+# Disable aos animation delay on mobile devices
+--------------------------------------------------------------*/
+@media screen and (max-width: 768px) {
+  [data-aos-delay] {
+    transition-delay: 0 !important;
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Page Titles & Breadcrumbs
+--------------------------------------------------------------*/
+.page-title {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  padding: 25px 0;
+  position: relative;
+}
+
+.page-title h1 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.page-title .breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.page-title .breadcrumbs ol li+li {
+  padding-left: 10px;
+}
+
+.page-title .breadcrumbs ol li+li::before {
+  content: "/";
+  display: inline-block;
+  padding-right: 10px;
+  color: color-mix(in srgb, var(--default-color), transparent 70%);
+}
+
+/*--------------------------------------------------------------
+# Global Sections
+--------------------------------------------------------------*/
+section,
+.section {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  padding: 60px 0;
+  overflow: clip;
+}
+
+/*--------------------------------------------------------------
+# Global Section Titles
+--------------------------------------------------------------*/
+.section-title {
+  padding-bottom: 60px;
+  position: relative;
+}
+
+.section-title h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  position: relative;
+}
+
+.section-title h2:after {
+  content: "";
+  position: absolute;
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: var(--accent-color);
+  left: 0;
+  bottom: 0;
+}
+
+.section-title p {
+  margin-bottom: 0;
+}
+
+/*--------------------------------------------------------------
+# Hero Section
+--------------------------------------------------------------*/
+.hero {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  padding: 80px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  z-index: 1;
+}
+
+.hero:before {
+  content: "";
+  background: rgba(0, 0, 0, 0.5);
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 3;
+}
+
+.hero h2 {
+  margin: 0;
+  font-size: 80px;
+  font-weight: 700;
+}
+
+.hero p {
+  margin: 5px 0 0 0;
+  font-size: 32px;
+}
+
+.hero p span {
+  letter-spacing: 1px;
+  border-bottom: 2px solid var(--accent-color);
+}
+
+.hero .social-links {
+  margin-top: 25px;
+}
+
+.hero .social-links a {
+  font-size: 24px;
+  display: inline-block;
+  color: color-mix(in srgb, var(--default-color), transparent 50%);
+  line-height: 1;
+  margin-right: 20px;
+  transition: 0.3s;
+}
+
+.hero .social-links a:hover {
+  color: var(--accent-color);
+}
+
+@media (max-width: 768px) {
+  .hero h2 {
+    font-size: 32px;
+  }
+
+  .hero p {
+    font-size: 20px;
+  }
+}
+
+/*--------------------------------------------------------------
+# About Section
+--------------------------------------------------------------*/
+.about .content h2 {
+  font-weight: 700;
+  font-size: 24px;
+}
+
+.about .col-lg-4 img {
+  object-fit: cover;
+  height: 100%;
+  max-height: 500px;
+  width: 100%;
+  border-radius: 12px;
+}
+
+.about .content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.about .content ul li {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.about .content ul strong {
+  margin-right: 10px;
+}
+
+.about .content ul i {
+  font-size: 16px;
+  margin-right: 5px;
+  color: var(--accent-color);
+  line-height: 0;
+}
+
+/*--------------------------------------------------------------
+# Stats Section
+--------------------------------------------------------------*/
+.stats .stats-item {
+  padding: 30px;
+  width: 100%;
+}
+
+.stats .stats-item i {
+  color: var(--accent-color);
+  display: block;
+  font-size: 44px;
+  float: left;
+  line-height: 0;
+}
+
+.stats .stats-item .purecounter {
+  color: var(--heading-color);
+  font-size: 48px;
+  line-height: 40px;
+  display: block;
+  font-weight: 700;
+  margin-left: 60px;
+}
+
+.stats .stats-item p {
+  color: color-mix(in srgb, var(--default-color), transparent 40%);
+  padding: 15px 0 0 0;
+  margin: 0 0 0 60px;
+  font-family: var(--heading-font);
+  font-size: 14px;
+}
+
+/*--------------------------------------------------------------
+# Skills Section
+--------------------------------------------------------------*/
+.skills .progress {
+  height: 60px;
+  display: block;
+  background: none;
+  border-radius: 0;
+}
+
+.skills .progress .skill {
+  color: var(--heading-color);
+  padding: 0;
+  margin: 0 0 6px 0;
+  text-transform: uppercase;
+  display: block;
+  font-weight: 600;
+  font-family: var(--heading-font);
+}
+
+.skills .progress .skill .val {
+  float: right;
+  font-style: normal;
+}
+
+.skills .progress-bar-wrap {
+  background: color-mix(in srgb, var(--default-color), transparent 90%);
+  height: 10px;
+}
+
+.skills .progress-bar {
+  width: 1px;
+  height: 10px;
+  transition: 0.9s;
+  background-color: var(--accent-color);
+}
+
+/*--------------------------------------------------------------
+# Resume Section
+--------------------------------------------------------------*/
+.resume .resume-title {
+  color: var(--heading-color);
+  font-size: 26px;
+  font-weight: 700;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.resume .resume-item {
+  padding: 0 0 20px 20px;
+  margin-top: -2px;
+  border-left: 2px solid var(--accent-color);
+  position: relative;
+}
+
+.resume .resume-item h4 {
+  line-height: 18px;
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  margin-bottom: 10px;
+}
+
+.resume .resume-item h5 {
+  font-size: 16px;
+  padding: 5px 15px;
+  display: inline-block;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.resume .resume-item ul {
+  padding-left: 20px;
+}
+
+.resume .resume-item ul li {
+  padding-bottom: 10px;
+}
+
+.resume .resume-item:last-child {
+  padding-bottom: 0;
+}
+
+.resume .resume-item::before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50px;
+  left: -9px;
+  top: 0;
+  background: var(--background-color);
+  border: 2px solid var(--accent-color);
+}
+
+/*--------------------------------------------------------------
+# Portfolio Section
+--------------------------------------------------------------*/
+.portfolio .portfolio-filters {
+  padding: 0;
+  margin: 0 auto 20px auto;
+  list-style: none;
+  text-align: center;
+}
+
+.portfolio .portfolio-filters li {
+  cursor: pointer;
+  display: inline-block;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 400;
+  margin: 0 10px;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  transition: all 0.3s ease-in-out;
+}
+
+.portfolio .portfolio-filters li:hover,
+.portfolio .portfolio-filters li.filter-active {
+  color: var(--accent-color);
+}
+
+.portfolio .portfolio-filters li:first-child {
+  margin-left: 0;
+}
+
+.portfolio .portfolio-filters li:last-child {
+  margin-right: 0;
+}
+
+@media (max-width: 575px) {
+  .portfolio .portfolio-filters li {
+    font-size: 14px;
+    margin: 0 5px;
+  }
+}
+
+.portfolio .portfolio-content {
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio .portfolio-content img {
+  transition: 0.3s;
+}
+
+.portfolio .portfolio-content .portfolio-info {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  transition: all ease-in-out 0.3s;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 15px;
+}
+
+.portfolio .portfolio-content .portfolio-info h4 {
+  font-size: 14px;
+  padding: 5px 10px;
+  font-weight: 400;
+  color: #ffffff;
+  display: inline-block;
+  background-color: var(--accent-color);
+}
+
+.portfolio .portfolio-content .portfolio-info p {
+  position: absolute;
+  bottom: 10px;
+  text-align: center;
+  display: inline-block;
+  left: 0;
+  right: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.portfolio .portfolio-content .portfolio-info .preview-link,
+.portfolio .portfolio-content .portfolio-info .details-link {
+  position: absolute;
+  left: calc(50% - 40px);
+  font-size: 26px;
+  top: calc(50% - 14px);
+  color: #fff;
+  transition: 0.3s;
+  line-height: 1.2;
+}
+
+.portfolio .portfolio-content .portfolio-info .preview-link:hover,
+.portfolio .portfolio-content .portfolio-info .details-link:hover {
+  color: var(--accent-color);
+}
+
+.portfolio .portfolio-content .portfolio-info .details-link {
+  left: 50%;
+  font-size: 34px;
+  line-height: 0;
+}
+
+.portfolio .portfolio-content:hover .portfolio-info {
+  opacity: 1;
+}
+
+.portfolio .portfolio-content:hover img {
+  transform: scale(1.1);
+}
+
+/*--------------------------------------------------------------
+# Services Section
+--------------------------------------------------------------*/
+.services .service-item {
+  position: relative;
+}
+
+.services .service-item .icon {
+  background: var(--accent-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  transition: 0.5s;
+  border: 1px solid var(--accent-color);
+  margin-right: 20px;
+}
+
+.services .service-item .icon i {
+  color: var(--contrast-color);
+  font-size: 24px;
+  line-height: 0;
+}
+
+.services .service-item:hover .icon {
+  background: var(--surface-color);
+}
+
+.services .service-item:hover .icon i {
+  color: var(--accent-color);
+}
+
+.services .service-item .title {
+  font-weight: 700;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.services .service-item .title a {
+  color: var(--heading-color);
+}
+
+.services .service-item .title a:hover {
+  color: var(--accent-color);
+}
+
+.services .service-item .description {
+  line-height: 24px;
+  font-size: 14px;
+}
+
+/*--------------------------------------------------------------
+# Testimonials Section
+--------------------------------------------------------------*/
+.testimonials .testimonials-carousel,
+.testimonials .testimonials-slider {
+  overflow: hidden;
+}
+
+.testimonials .testimonial-item {
+  box-sizing: content-box;
+  text-align: center;
+  min-height: 320px;
+}
+
+.testimonials .testimonial-item .testimonial-img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+
+.testimonials .testimonial-item h3 {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 10px 0 5px 0;
+}
+
+.testimonials .testimonial-item h4 {
+  font-size: 14px;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  margin: 0;
+}
+
+.testimonials .testimonial-item .quote-icon-left,
+.testimonials .testimonial-item .quote-icon-right {
+  color: color-mix(in srgb, var(--accent-color), transparent 40%);
+  font-size: 26px;
+  line-height: 0;
+}
+
+.testimonials .testimonial-item .quote-icon-left {
+  display: inline-block;
+  left: -5px;
+  position: relative;
+}
+
+.testimonials .testimonial-item .quote-icon-right {
+  display: inline-block;
+  right: -5px;
+  position: relative;
+  top: 10px;
+  transform: scale(-1, -1);
+}
+
+.testimonials .testimonial-item p {
+  font-style: italic;
+  margin: 0 15px 15px 15px;
+  padding: 20px;
+  background-color: var(--surface-color);
+  position: relative;
+  margin-bottom: 35px;
+  border-radius: 6px;
+  box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1);
+}
+
+.testimonials .testimonial-item p::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-top: 20px solid var(--surface-color);
+  border-right: 20px solid transparent;
+  border-left: 20px solid transparent;
+  position: absolute;
+  bottom: -20px;
+  left: calc(50% - 20px);
+}
+
+.testimonials .swiper-wrapper {
+  height: auto;
+}
+
+.testimonials .swiper-pagination {
+  margin-top: 40px;
+  position: relative;
+}
+
+.testimonials .swiper-pagination .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background-color: var(--background-color);
+  opacity: 1;
+  border: 1px solid var(--accent-color);
+}
+
+.testimonials .swiper-pagination .swiper-pagination-bullet-active {
+  background-color: var(--accent-color);
+}
+
+/*--------------------------------------------------------------
+# Contact Section
+--------------------------------------------------------------*/
+.contact .info-wrap {
+  background-color: var(--surface-color);
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+}
+
+@media (max-width: 575px) {
+  .contact .info-wrap {
+    padding: 20px;
+  }
+}
+
+.contact .info-item {
+  margin-bottom: 40px;
+}
+
+.contact .info-item i {
+  font-size: 20px;
+  color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color), transparent 92%);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50px;
+  transition: all 0.3s ease-in-out;
+  margin-right: 15px;
+}
+
+.contact .info-item h3 {
+  padding: 0;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.contact .info-item p {
+  padding: 0;
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+.contact .info-item:hover i {
+  background: var(--accent-color);
+  color: var(--contrast-color);
+}
+
+.contact .php-email-form {
+  background-color: var(--surface-color);
+  height: 100%;
+  padding: 30px;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 575px) {
+  .contact .php-email-form {
+    padding: 20px;
+  }
+}
+
+.contact .php-email-form input[type=text],
+.contact .php-email-form input[type=email],
+.contact .php-email-form textarea {
+  font-size: 14px;
+  padding: 10px 15px;
+  box-shadow: none;
+  border-radius: 0;
+  color: var(--default-color);
+  background-color: var(--surface-color);
+  border-color: color-mix(in srgb, var(--default-color), transparent 80%);
+}
+
+.contact .php-email-form input[type=text]:focus,
+.contact .php-email-form input[type=email]:focus,
+.contact .php-email-form textarea:focus {
+  border-color: var(--accent-color);
+}
+
+.contact .php-email-form input[type=text]::placeholder,
+.contact .php-email-form input[type=email]::placeholder,
+.contact .php-email-form textarea::placeholder {
+  color: color-mix(in srgb, var(--default-color), transparent 70%);
+}
+
+.contact .php-email-form button[type=submit] {
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  border: 0;
+  padding: 10px 30px;
+  transition: 0.4s;
+  border-radius: 50px;
+}
+
+.contact .php-email-form button[type=submit]:hover {
+  background: color-mix(in srgb, var(--accent-color), transparent 25%);
+}
+
+/*--------------------------------------------------------------
+# Portfolio Details Section
+--------------------------------------------------------------*/
+.portfolio-details .portfolio-details-slider img {
+  width: 100%;
+}
+
+.portfolio-details .portfolio-details-slider .swiper-pagination {
+  margin-top: 20px;
+  position: relative;
+}
+
+.portfolio-details .portfolio-details-slider .swiper-pagination .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background-color: color-mix(in srgb, var(--default-color), transparent 85%);
+  opacity: 1;
+}
+
+.portfolio-details .portfolio-details-slider .swiper-pagination .swiper-pagination-bullet-active {
+  background-color: var(--accent-color);
+}
+
+.portfolio-details .portfolio-info {
+  padding: 30px;
+  box-shadow: 0px 0 30px rgba(0, 0, 0, 0.1);
+}
+
+.portfolio-details .portfolio-info h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
+}
+
+.portfolio-details .portfolio-info ul {
+  list-style: none;
+  padding: 0;
+  font-size: 15px;
+}
+
+.portfolio-details .portfolio-info ul li+li {
+  margin-top: 10px;
+}
+
+.portfolio-details .portfolio-description {
+  padding-top: 30px;
+}
+
+.portfolio-details .portfolio-description h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.portfolio-details .portfolio-description p {
+  padding: 0;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+}
+
+/*--------------------------------------------------------------
+# Service Details Section
+--------------------------------------------------------------*/
+.service-details .services-list {
+  padding: 10px 30px;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  margin-bottom: 20px;
+}
+
+.service-details .services-list a {
+  display: block;
+  line-height: 1;
+  padding: 8px 0 8px 15px;
+  border-left: 3px solid color-mix(in srgb, var(--default-color), transparent 70%);
+  margin: 20px 0;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  transition: 0.3s;
+}
+
+.service-details .services-list a.active {
+  color: var(--heading-color);
+  font-weight: 700;
+  border-color: var(--accent-color);
+}
+
+.service-details .services-list a:hover {
+  border-color: var(--accent-color);
+}
+
+.service-details .services-img {
+  margin-bottom: 20px;
+}
+
+.service-details h3 {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.service-details h4 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.service-details p {
+  font-size: 15px;
+}
+
+.service-details ul {
+  list-style: none;
+  padding: 0;
+  font-size: 15px;
+}
+
+.service-details ul li {
+  padding: 5px 0;
+  display: flex;
+  align-items: center;
+}
+
+.service-details ul i {
+  font-size: 20px;
+  margin-right: 8px;
+  color: var(--accent-color);
+}
+
+/*--------------------------------------------------------------
+# Starter Section Section
+--------------------------------------------------------------*/
+.starter-section {
+  /* Add your styles here */
+}/* --- USER TYPOGRAPHY & SPACING OVERRIDES --- */
+
+/* Max Content Width */
+@media (min-width: 1200px) {
+  .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+    max-width: 1200px;
+  }
+}
+
+/* Base Paragraphs */
+p {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* Sections */
+.section {
+  padding: 100px 0;
+}
+.section-title {
+  padding-bottom: 80px;
+}
+.section-title h2 {
+  font-size: 40px;
+}
+.section-title p {
+  font-size: 18px;
+}
+
+/* Hero Section */
+.hero h2 {
+  font-size: 64px;
+}
+.hero p {
+  font-size: 28px;
+}
+
+/* Nav Menu */
+.navmenu a, .navmenu a:focus {
+  font-size: 18px;
+}
+.navmenu a .navicon, .navmenu .navicon {
+  font-size: 20px;
+}
+
+/* Card Titles */
+.services .service-item .title,
+.services .service-item .title a,
+.portfolio .portfolio-content .portfolio-info h4,
+.resume .resume-item h4,
+.resume .resume-item h3,
+.testimonials .testimonial-item h3,
+.contact .info-item h3 {
+  font-size: 26px;
+}
+
+/* Card Content */
+.services .service-item .description,
+.portfolio .portfolio-content .portfolio-info p,
+.resume .resume-item p,
+.resume .resume-item ul,
+.testimonials .testimonial-item p,
+.contact .info-item p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* Buttons */
+button, .btn, .php-email-form button[type="submit"] {
+  font-size: 18px;
+}
+/* --- REDESIGN: INTERACTIONS, TYPOGRAPHY, ANIMATIONS --- */
+
+/* 1. Typography */
+:root {
+  --default-font: "Times New Roman", Times, serif;
+  --heading-font: "Times New Roman", Times, serif;
+  --nav-font: "Times New Roman", Times, serif;
+}
+body, p, h1, h2, h3, h4, h5, h6, a, span, div, li {
+  font-family: "Times New Roman", Times, serif !important;
+}
+p, .resume-item p, .service-item .description, .portfolio-info p {
+  letter-spacing: 0.3px;
+  line-height: 1.8 !important;
+}
+
+/* 2. Custom Cursor */
+body, a, button, .custom-cursor, .cursor-follower {
+  cursor: none !important;
+}
+input, textarea {
+  cursor: text !important;
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+.cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border: 2px solid color-mix(in srgb, var(--accent-color), transparent 50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease-out, width 0.2s, height 0.2s, background-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent-color), transparent 70%);
+}
+
+body.cursor-hover .custom-cursor {
+  width: 0;
+  height: 0;
+}
+
+body.cursor-hover .cursor-follower {
+  width: 50px;
+  height: 50px;
+  background-color: color-mix(in srgb, var(--accent-color), transparent 85%);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent-color), transparent 40%);
+}
+
+body.cursor-click .cursor-follower {
+  transform: translate(-50%, -50%) scale(0.8);
+  box-shadow: 0 0 30px var(--accent-color);
+}
+
+/* 3. Hero Section Enhancements */
+@media (min-width: 992px) {
+  .hero .container {
+    margin-left: 8% !important;
+  }
+}
+
+.hero h2 {
+  font-size: 72px !important;
+  transition: text-shadow 0.3s ease-in-out;
+}
+
+.hero p {
+  font-size: 30px !important;
+}
+
+.hero h2:hover {
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.6), 0 0 25px var(--accent-color);
+}
+
+/* 4. Animations */
+@keyframes floatAnimation {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+.header .profile-img img {
+  animation: floatAnimation 4s ease-in-out infinite;
+}
+
+/* Enhanced Buttons */
+button, .btn, .php-email-form button[type="submit"] {
+  transition: all 0.3s ease !important;
+}
+
+button:hover, .btn:hover, .php-email-form button[type="submit"]:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 20px color-mix(in srgb, var(--accent-color), transparent 50%);
+}
+
+/* --- REFINED LAYOUT AND TYPOGRAPHY OVERRIDES --- */
+
+/* 1. Layout Container Expansion */
+@media (min-width: 1200px) {
+  .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+    max-width: 98% !important; width: 98% !important; padding-left: 15px !important; padding-right: 15px !important;
+  }
+}
+@media (min-width: 1600px) {
+  .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+    max-width: 98% !important;
+  }
+}
+
+/* 2. Global Typography */
+p, .resume-item p, .service-item .description, .portfolio-info p {
+  font-size: 19px !important;
+  line-height: 1.8 !important;
+}
+
+/* 3. Sections & Titles */
+.section {
+  padding: 100px 0 !important;
+}
+.section-title {
+  padding-bottom: 80px !important;
+}
+.section-title h2 {
+  font-size: 42px !important;
+  font-weight: 700 !important;
+}
+.section-title p {
+  font-size: 20px !important;
+}
+
+/* 4. Profile Information & Labels */
+.about .content ul li strong,
+.about .content ul li span {
+  font-size: 18px !important;
+}
+
+/* 5. Statistics */
+.stats .stats-item .purecounter,
+.stats .stats-item span {
+  font-size: 48px !important;
+}
+.stats .stats-item p {
+  font-size: 18px !important;
+}
+
+/* 6. About Image Enhancement */
+.about .col-lg-4 img {
+  max-height: 600px !important; 
+}
+@media (min-width: 992px) {
+  .about .col-lg-8.content {
+    padding-left: 40px !important;
+  }
+}
+
+/* 7. Nav Menu & Buttons */
+.navmenu a, .navmenu a:focus {
+  font-size: 18px !important;
+}
+button, .btn, .php-email-form button[type="submit"] {
+  font-size: 18px !important;
+}
+
+/* --- V4: FINAL OPTIMIZED LAYOUT & TYPOGRAPHY --- */
+
+/* 1. Layout Container Expansion */
+@media (min-width: 1200px) {
+  .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+    max-width: 98% !important; width: 98% !important; padding-left: 15px !important; padding-right: 15px !important;
+  }
+}
+@media (min-width: 1600px) {
+  .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+    max-width: 98% !important;
+  }
+}
+
+/* 2. Global Typography */
+p, .resume-item p, .service-item .description, .portfolio-info p {
+  font-size: 18px !important;
+}
+
+/* 3. Sections & Titles */
+.section {
+  padding: 100px 0 !important;
+}
+.section-title {
+  padding-bottom: 80px !important;
+}
+.section-title h2 {
+  font-size: 42px !important;
+  font-weight: 700 !important;
+}
+.section-title p {
+  font-size: 20px !important;
+}
+
+/* 4. Hero Section */
+.hero h2 {
+  font-size: 72px !important;
+}
+.hero p {
+  font-size: 32px !important;
+}
+@media (max-width: 768px) {
+  .hero h2 { font-size: 40px !important; }
+  .hero p { font-size: 22px !important; }
+}
+
+/* 5. Statistics */
+.stats .stats-item .purecounter,
+.stats .stats-item span {
+  font-size: 48px !important;
+}
+.stats .stats-item p {
+  font-size: 18px !important;
+}
+
+/* 6. Cards */
+.services .service-item .title,
+.services .service-item .title a,
+.portfolio .portfolio-content .portfolio-info h4,
+.resume .resume-item h4,
+.resume .resume-item h3,
+.testimonials .testimonial-item h3,
+.contact .info-item h3 {
+  font-size: 24px !important;
+}
+
+/* 7. Nav Menu & Buttons */
+.navmenu a, .navmenu a:focus {
+  font-size: 18px !important;
+}
+button, .btn, .php-email-form button[type="submit"] {
+  font-size: 18px !important;
+}
+
+/* 8. About Image & Layout */
+.about .col-lg-4 img {
+  width: 100% !important;
+  max-height: none !important;
+}
+@media (min-width: 992px) {
+  .about .col-lg-8.content {
+    padding-left: 60px !important;
+  }
+}
+
+/* --- V5: WIDESCREEN REFACTOR & ENHANCED SIDEBAR --- */
+
+/* 1. Sidebar Updates */
+@media (min-width: 1200px) {
+  .header {
+    width: 280px !important;
+  }
+  .header~main,
+  .header~#footer {
+    margin-left: 280px !important;
+  }
+}
+.header .profile-img img {
+  width: 140px !important;
+  height: 140px !important;
+}
+.header .logo h1 {
+  font-size: 32px !important;
+}
+.navmenu a, .navmenu a:focus {
+  font-size: 18px !important;
+  padding: 18px 15px !important; 
+}
+.navmenu a .navicon, .navmenu .navicon {
+  font-size: 22px !important;
+}
+
+/* 2. Fluid Widescreen Container */
+@media (min-width: 1200px) {
+  .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+    max-width: 1600px !important;
+    width: 92% !important;
+  }
+}
+
+/* 3. Global Typography */
+p, .resume-item p, .service-item .description, .portfolio-info p {
+  font-size: 19px !important;
+  line-height: 1.9 !important;
+}
+
+/* 4. Sections & Titles */
+.section {
+  padding: 100px 0 !important;
+}
+.section-title {
+  padding-bottom: 80px !important; 
+}
+.section-title h2 {
+  font-size: 44px !important;
+  font-weight: 700 !important;
+}
+.section-title p {
+  font-size: 20px !important;
+}
+
+/* 5. Hero Section */
+.hero h2 {
+  font-size: 72px !important;
+}
+.hero p {
+  font-size: 32px !important;
+}
+@media (max-width: 768px) {
+  .hero h2 { font-size: 44px !important; }
+  .hero p { font-size: 24px !important; }
+}
+
+/* 6. Info Labels & Values */
+.about .content ul li strong,
+.about .content ul li span {
+  font-size: 18px !important;
+}
+
+/* 7. Cards & Buttons */
+.services .service-item .title,
+.services .service-item .title a,
+.portfolio .portfolio-content .portfolio-info h4,
+.resume .resume-item h4,
+.resume .resume-item h3,
+.testimonials .testimonial-item h3,
+.contact .info-item h3 {
+  font-size: 24px !important;
+}
+.services .service-item .description,
+.portfolio .portfolio-content .portfolio-info p,
+.resume .resume-item p,
+.testimonials .testimonial-item p,
+.contact .info-item p {
+  font-size: 18px !important;
+}
+button, .btn, .php-email-form button[type="submit"] {
+  font-size: 18px !important;
+}
+
+/* 8. About Image Layout */
+.about .col-lg-5 img {
+  width: 100% !important;
+  max-height: none !important;
+}
+@media (min-width: 992px) {
+  .about .content {
+    padding-left: 60px !important; 
+  }
+}
+
+/* --- PAGE FADE IN TRANSITION --- */
+.page-fade-in {
+  animation: fadeIn 0.6s ease-in-out forwards;
+  opacity: 0;
+}
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- SKILLS SECTION ENHANCEMENT --- */
+.skills .progress {
+  height: auto !important;
+  margin-bottom: 40px !important;
+}
+.skills .progress .skill,
+.skills .progress .skill .val {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  margin-bottom: 12px !important;
+}
+.skills .progress-bar-wrap,
+.skills .progress-bar {
+  height: 20px !important; 
+  border-radius: 10px !important;
+}
+
+
+
+/* --- SIDEBAR EXPANSION ENHANCEMENTS --- */
+@media (min-width: 1200px) {
+  /* Profile Image */
+  .header .profile-img img {
+    width: 200px !important;
+    height: 200px !important;
+    margin-bottom: 25px !important;
+  }
+  
+  /* Logo/Name */
+  .header .logo h1 {
+    font-size: 42px !important;
+    margin-bottom: 20px !important;
+  }
+  
+  /* Social Links */
+  .header .social-links {
+    margin-bottom: 30px !important;
+  }
+  .header .social-links a {
+    font-size: 22px !important;
+    width: 45px !important;
+    height: 45px !important;
+    line-height: 40px !important;
+  }
+
+  /* Navigation Links */
+  .navmenu a, .navmenu a:focus {
+    font-size: 22px !important;
+    padding: 20px 15px !important;
+  }
+  
+  /* Navigation Icons */
+  .navmenu a .navicon, .navmenu .navicon {
+    font-size: 26px !important;
+    margin-right: 15px !important;
+  }
+}
+
+/* --- EXTREME SIDEBAR EXPANSION (V2) --- */
+@media (min-width: 1200px) {
+  /* Profile Image */
+  .header .profile-img img {
+    width: 250px !important;
+    height: 250px !important;
+    margin-bottom: 35px !important;
+  }
+  
+  /* Logo/Name */
+  .header .logo h1 {
+    font-size: 54px !important;
+    margin-bottom: 25px !important;
+  }
+  
+  /* Social Links */
+  .header .social-links {
+    margin-bottom: 40px !important;
+  }
+  .header .social-links a {
+    font-size: 26px !important;
+    width: 55px !important;
+    height: 55px !important;
+    line-height: 50px !important;
+  }
+
+  /* Navigation Links */
+  .navmenu a, .navmenu a:focus {
+    font-size: 26px !important;
+    padding: 25px 20px !important;
+  }
+  
+  /* Navigation Icons */
+  .navmenu a .navicon, .navmenu .navicon {
+    font-size: 32px !important;
+    margin-right: 20px !important;
+  }
+}
+
+/* --- EXTREME SIDEBAR EXPANSION (V2) CONTINUED --- */
+@media (min-width: 1200px) {
+  /* Increase Sidebar Width */
+  .header {
+    width: 380px !important;
+  }
+  .header~main,
+  .header~#footer {
+    margin-left: 380px !important;
+  }
+}
+
+/* --- GLOBAL TYPOGRAPHY EXTREME EXPANSION --- */
+@media (min-width: 1200px) {
+  /* Global Text */
+  body, p, li {
+    font-size: 24px !important;
+    line-height: 1.9 !important;
+  }
+  
+  /* Section Titles */
+  .section-title h2 {
+    font-size: 60px !important;
+    margin-bottom: 30px !important;
+  }
+  .section-title p {
+    font-size: 26px !important;
+  }
+
+  /* About Section Specifics */
+  .about .content h3 {
+    font-size: 40px !important;
+    margin-bottom: 25px !important;
+  }
+  .about .content ul li {
+    margin-bottom: 25px !important;
+  }
+  .about .content ul strong {
+    font-size: 26px !important;
+  }
+  .about .content ul span {
+    font-size: 24px !important;
+  }
+
+  /* Experience / Resume Specifics */
+  .resume .resume-title {
+    font-size: 36px !important;
+    margin-top: 30px !important;
+    margin-bottom: 30px !important;
+  }
+  .resume .resume-item h4 {
+    font-size: 32px !important;
+    margin-bottom: 15px !important;
+  }
+  .resume .resume-item h5 {
+    font-size: 24px !important;
+    padding: 8px 25px !important;
+    margin-bottom: 20px !important;
+  }
+  .resume .resume-item ul li {
+    font-size: 24px !important;
+    margin-bottom: 15px !important;
+  }
+
+  /* Skills Specifics */
+  .skills .progress .skill,
+  .skills .progress .skill .val {
+    font-size: 24px !important;
+    margin-bottom: 20px !important;
+  }
+  .skills .progress-bar-wrap,
+  .skills .progress-bar {
+    height: 30px !important;
+    border-radius: 15px !important;
+  }
+  .skills .progress {
+    margin-bottom: 60px !important;
+  }
+  
+  /* Portfolio / Projects Specifics */
+  .portfolio .portfolio-info h4 {
+    font-size: 28px !important;
+  }
+  .portfolio .portfolio-info p {
+    font-size: 22px !important;
+  }
+  
+  /* Contact Info Specifics */
+  .contact .info-item h3 {
+    font-size: 28px !important;
+  }
+  .contact .info-item p {
+    font-size: 24px !important;
+  }
+  .contact .info-item i {
+    font-size: 36px !important;
+    width: 65px !important;
+    height: 65px !important;
+  }
+}
+
+/* --- FINAL ABSOLUTE CONTAINER EXPANSION --- */
+@media (min-width: 992px) {
+  .container, .container-fluid, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+  }
+}
+
+/* --- GLOBAL TYPOGRAPHY EXTREME EXPANSION (V3) --- */
+@media (min-width: 992px) {
+  /* Global Text */
+  body, p, li, .section-title p {
+    font-size: 28px !important;
+    line-height: 2 !important;
+  }
+  
+  /* Section Titles */
+  .section-title h2 {
+    font-size: 72px !important;
+    margin-bottom: 40px !important;
+  }
+
+  /* About Section Specifics */
+  .about .content h3 {
+    font-size: 48px !important;
+    margin-bottom: 30px !important;
+  }
+  .about .content ul strong {
+    font-size: 30px !important;
+  }
+  .about .content ul span {
+    font-size: 28px !important;
+  }
+
+  /* Experience / Resume Specifics */
+  .resume .resume-title {
+    font-size: 44px !important;
+    margin-top: 40px !important;
+    margin-bottom: 40px !important;
+  }
+  .resume .resume-item h4 {
+    font-size: 38px !important;
+    margin-bottom: 20px !important;
+  }
+  .resume .resume-item h5 {
+    font-size: 28px !important;
+    padding: 10px 30px !important;
+    margin-bottom: 25px !important;
+  }
+  .resume .resume-item ul li {
+    font-size: 28px !important;
+    margin-bottom: 20px !important;
+  }
+
+  /* Skills Specifics */
+  .skills .progress .skill,
+  .skills .progress .skill .val {
+    font-size: 28px !important;
+    margin-bottom: 25px !important;
+  }
+  .skills .progress-bar-wrap,
+  .skills .progress-bar {
+    height: 35px !important;
+    border-radius: 20px !important;
+  }
+  .skills .progress {
+    margin-bottom: 70px !important;
+  }
+  
+  /* Portfolio / Projects Specifics */
+  .portfolio .portfolio-info h4 {
+    font-size: 34px !important;
+  }
+  .portfolio .portfolio-info p {
+    font-size: 26px !important;
+  }
+  
+  /* Contact Info Specifics */
+  .contact .info-item h3 {
+    font-size: 34px !important;
+  }
+  .contact .info-item p {
+    font-size: 28px !important;
+  }
+  .contact .info-item i {
+    font-size: 42px !important;
+    width: 75px !important;
+    height: 75px !important;
+  }
+}
+
+/* --- DARK MODE THEME VARIABLES --- */
+body.dark-theme {
+  --background-color: #121212;
+  --default-color: #e0e0e0;
+  --heading-color: #ffffff;
+  --surface-color: #1e1e1e;
+}
+/* Ensure dark mode affects light-background sections properly */
+body.dark-theme .light-background {
+  background-color: var(--surface-color) !important;
+}
+/* Theme Toggle Button Styles */
+.theme-toggle-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 9999;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  color: var(--contrast-color);
+  border: none;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.theme-toggle-btn:hover {
+  transform: scale(1.1);
+  background-color: color-mix(in srgb, var(--accent-color) 80%, black 20%);
+}
+
+/* --- SKILLS SECTION ADVANCED ANIMATIONS --- */
+.skills .progress {
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+  padding: 10px;
+  border-radius: 15px;
+}
+.skills .progress:hover {
+  transform: translateY(-5px) scale(1.01) !important;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08) !important;
+}
+body.dark-theme .skills .progress:hover {
+  box-shadow: 0 8px 25px rgba(255,255,255,0.05) !important;
+}
+
+/* Animate the progress bars filling up */
+@keyframes fillUp {
+  from { width: 0; }
+}
+.skills .progress-bar {
+  animation: fillUp 1.5s cubic-bezier(0.1, 0.7, 1.0, 0.1) forwards;
+}
+
+/* --- DARK MODE HOTFIX & TOGGLE REPOSITIONING --- */
+/* Fix local variable overrides in light background sections */
+body.dark-theme .light-background,
+body.dark-theme section.light-background {
+  --background-color: #1a1a1a !important;
+  --surface-color: #121212 !important;
+  background-color: var(--background-color) !important;
+}
+
+/* Override toggle button position and size */
+.theme-toggle-btn {
+  top: 30px !important;
+  bottom: auto !important;
+  width: 75px !important;
+  height: 75px !important;
+  font-size: 36px !important;
+}
+
+/* =========================================================================
+   ULTRA-PREMIUM LOADING SCREEN
+   ========================================================================= */
+#premium-loader {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #050816;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+  transition: opacity 1s cubic-bezier(0.8, 0, 0.2, 1), visibility 1s;
+}
+
+/* Glassmorphism Background Blobs */
+#premium-loader::before,
+#premium-loader::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: 1;
+  opacity: 0.5;
+  animation: blobFloat 10s ease-in-out infinite alternate;
+}
+#premium-loader::before {
+  width: 400px;
+  height: 400px;
+  background: rgba(20, 157, 221, 0.2);
+  top: -100px;
+  left: -100px;
+}
+#premium-loader::after {
+  width: 500px;
+  height: 500px;
+  background: rgba(144, 19, 254, 0.15);
+  bottom: -150px;
+  right: -100px;
+  animation-delay: -5s;
+}
+
+@keyframes blobFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(50px, 50px) scale(1.2); }
+}
+
+/* Loader Content Container */
+.loader-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 600px;
+}
+
+/* Logo Animation */
+.loader-logo {
+  font-family: var(--heading-font);
+  font-size: 80px;
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.1);
+  background: linear-gradient(to right, #fff, #149ddd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  margin-bottom: 20px;
+  animation: logoPulse 2.5s infinite ease-in-out;
+  letter-spacing: 4px;
+}
+@keyframes logoPulse {
+  0%, 100% { transform: scale(1); text-shadow: 0 0 20px rgba(20,157,221,0.2); }
+  50% { transform: scale(1.05); text-shadow: 0 0 40px rgba(20,157,221,0.6); }
+}
+
+/* Name and Title */
+.loader-name {
+  font-family: var(--heading-font);
+  font-size: 32px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s forwards 0.3s;
+}
+.loader-title {
+  font-family: var(--default-font);
+  font-size: 18px;
+  color: #a0a0a0;
+  letter-spacing: 4px;
+  margin-bottom: 50px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s forwards 0.6s;
+}
+
+/* Text Rotator */
+.loader-text-rotator {
+  height: 30px;
+  margin-bottom: 40px;
+  position: relative;
+  width: 100%;
+}
+.loader-message {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  font-size: 16px;
+  color: #fff;
+  letter-spacing: 2px;
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  transform: translateY(10px);
+}
+.loader-message.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Progress Line */
+.loader-progress-wrap {
+  width: 300px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  position: relative;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+.loader-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #149ddd, #9013fe);
+  box-shadow: 0 0 10px #149ddd;
+  transition: width 0.1s linear;
+}
+
+/* Progress Percentage */
+.loader-percentage {
+  font-size: 14px;
+  color: #a0a0a0;
+  font-family: var(--default-font);
+  letter-spacing: 2px;
+}
+
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cinematic Exit Animation classes triggered by JS */
+.loader-exit .loader-logo {
+  animation: logoExplode 1s forwards !important;
+}
+.loader-exit .loader-name,
+.loader-exit .loader-title,
+.loader-exit .loader-text-rotator,
+.loader-exit .loader-progress-wrap,
+.loader-exit .loader-percentage {
+  opacity: 0 !important;
+  transition: opacity 0.4s ease;
+}
+
+@keyframes logoExplode {
+  0% { transform: scale(1.05); filter: brightness(1); }
+  50% { transform: scale(1.5); filter: brightness(2); text-shadow: 0 0 80px rgba(255,255,255,1); opacity: 1; }
+  100% { transform: scale(3); filter: brightness(3); opacity: 0; }
+}
+
+/* Hide default preloader */
+#preloader { display: none !important; }
+body.loading {
+  overflow: hidden !important;
+}
+
+/* --- ULTRA-PREMIUM LOADER EXTREME SIZE SCALING --- */
+.loader-logo {
+  font-size: 160px !important;
+  margin-bottom: 40px !important;
+}
+.loader-name {
+  font-size: 64px !important;
+  margin-bottom: 10px !important;
+}
+.loader-title {
+  font-size: 32px !important;
+  margin-bottom: 70px !important;
+}
+.loader-text-rotator {
+  height: 40px !important;
+  margin-bottom: 60px !important;
+}
+.loader-message {
+  font-size: 28px !important;
+}
+.loader-progress-wrap {
+  width: 700px !important;
+  height: 6px !important;
+  margin-bottom: 25px !important;
+}
+.loader-percentage {
+  font-size: 24px !important;
+}
+
+/* =========================================================================
+   ULTRA-PREMIUM SKILLS SECTION REDESIGN
+   ========================================================================= */
+
+/* Section Title Animations */
+.skills-animated-title {
+  font-size: 72px !important;
+  font-weight: 800 !important;
+  background: linear-gradient(90deg, var(--accent-color), #9013fe);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 50px !important;
+}
+.skills-animated-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 0%;
+  height: 6px;
+  background: var(--accent-color);
+  transition: width 1.5s cubic-bezier(0.1, 0.7, 1.0, 0.1);
+  border-radius: 3px;
+}
+/* Triggered by JS when in view */
+.skills-animated-title.animate-underline::after {
+  width: 100%;
+}
+
+/* Premium Skill Card Container */
+.premium-skill-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 24px;
+  padding: 40px 30px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border 0.4s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 1;
+}
+
+/* Glow / Hover Effects */
+.premium-skill-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(14, 165, 233, 0.15);
+  border: 1px solid rgba(14, 165, 233, 0.5);
+}
+
+/* Animated Spotlight Background */
+.skill-card-bg {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(14, 165, 233, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+.premium-skill-card:hover .skill-card-bg {
+  opacity: 1;
+  animation: rotateLight 10s linear infinite;
+}
+@keyframes rotateLight {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Card Content Header */
+.skill-card-content {
+  width: 100%;
+}
+.skill-header {
+  margin-bottom: 25px;
+}
+.skill-icon {
+  font-size: 45px;
+  color: var(--accent-color);
+  margin-bottom: 15px;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.premium-skill-card:hover .skill-icon {
+  transform: scale(1.15) rotate(5deg);
+}
+.skill-header h3 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin: 0;
+}
+
+/* Radial SVG Progress Animation */
+.skill-radial {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 25px auto;
+}
+.radial-svg {
+  width: 120px;
+  height: 120px;
+  transform: rotate(-90deg); /* Start at top */
+}
+.radial-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 8;
+}
+.radial-progress {
+  fill: none;
+  stroke: var(--accent-color);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 251.2; /* 2 * pi * r (r=40) */
+  stroke-dashoffset: 251.2; /* Hidden by default */
+  transition: stroke-dashoffset 2s cubic-bezier(0.1, 0.7, 1.0, 0.1), filter 0.3s ease;
+}
+.premium-skill-card:hover .radial-progress {
+  filter: drop-shadow(0 0 8px var(--accent-color));
+}
+.radial-value {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--heading-color);
+}
+
+/* Details Section */
+.skill-details .skill-stars {
+  color: #fbbf24;
+  font-size: 22px;
+  margin-bottom: 5px;
+  letter-spacing: 2px;
+}
+.skill-details .skill-exp {
+  font-size: 16px;
+  color: var(--accent-color);
+  font-weight: 600;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.skill-details p {
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+  color: var(--default-color);
+  margin: 0;
+}
+
+/* Dark Mode Overrides for Skills Cards */
+body.dark-theme .premium-skill-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+body.dark-theme .radial-bg {
+  stroke: rgba(255, 255, 255, 0.1);
+}
+
+/* --- SKILL CARD TYPOGRAPHY UPSCALING --- */
+.skill-header h3 { font-size: 32px !important; }
+.radial-value { font-size: 36px !important; }
+.skill-details .skill-stars { font-size: 30px !important; }
+.skill-details .skill-exp { font-size: 24px !important; }
+.skill-details p { font-size: 24px !important; }
+.premium-skill-card { padding: 60px 40px !important; }
+.radial-svg { width: 160px !important; height: 160px !important; }
+.skill-radial { width: 160px !important; height: 160px !important; }
+
+/* =========================================================================
+   MASTER FLUID RESPONSIVE OVERRIDES (CLAMP ARCHITECTURE)
+   ========================================================================= */
+
+/* 1. Global Typography Fluid Clamps */
+body, p, li, .section-title p {
+  font-size: clamp(1rem, 2vw, 1.75rem) !important; /* Min 16px, Max 28px */
+  line-height: 1.8 !important;
+}
+
+.section-title h2, .skills-animated-title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem) !important; /* Min 40px, Max 72px */
+  margin-bottom: clamp(20px, 4vw, 40px) !important;
+}
+
+/* 2. Specific Section Clamps */
+.about .content h3 { font-size: clamp(1.8rem, 3vw, 3rem) !important; }
+.about .content ul strong { font-size: clamp(1.2rem, 2vw, 1.875rem) !important; }
+.about .content ul span { font-size: clamp(1rem, 2vw, 1.75rem) !important; }
+
+.resume .resume-title { font-size: clamp(2rem, 3vw, 2.75rem) !important; }
+.resume .resume-item h4 { font-size: clamp(1.5rem, 2.5vw, 2.375rem) !important; }
+.resume .resume-item h5 { 
+  font-size: clamp(1rem, 2vw, 1.75rem) !important; 
+  padding: 10px 15px !important; 
+}
+
+.portfolio .portfolio-info h4 { font-size: clamp(1.4rem, 2.5vw, 2.125rem) !important; }
+.contact .info-item h3 { font-size: clamp(1.4rem, 2.5vw, 2.125rem) !important; }
+
+/* 3. Skills Grid Fluid Constraints */
+.premium-skill-card {
+  padding: clamp(20px, 4vw, 60px) clamp(15px, 3vw, 40px) !important;
+}
+.skill-header h3 { font-size: clamp(1.4rem, 2.5vw, 2rem) !important; }
+.radial-value { font-size: clamp(1.5rem, 3vw, 2.25rem) !important; }
+.skill-details .skill-stars { font-size: clamp(1.2rem, 2vw, 1.875rem) !important; }
+.skill-details .skill-exp { font-size: clamp(1rem, 1.5vw, 1.5rem) !important; }
+.skill-details p { font-size: clamp(1rem, 1.5vw, 1.5rem) !important; }
+
+.radial-svg, .skill-radial {
+  width: clamp(100px, 15vw, 160px) !important;
+  height: clamp(100px, 15vw, 160px) !important;
+}
+
+/* 4. Loading Screen Fluid Clamps */
+.loader-logo { font-size: clamp(4rem, 10vw, 10rem) !important; margin-bottom: clamp(20px, 4vw, 40px) !important; }
+.loader-name { font-size: clamp(2rem, 5vw, 4rem) !important; margin-bottom: 5px !important; }
+.loader-title { font-size: clamp(1.1rem, 2vw, 2rem) !important; margin-bottom: clamp(30px, 6vw, 70px) !important; }
+.loader-message { font-size: clamp(1.1rem, 2.5vw, 1.75rem) !important; }
+.loader-progress-wrap { width: 90% !important; max-width: 700px !important; height: 6px !important;}
+.loader-percentage { font-size: clamp(1rem, 2vw, 1.5rem) !important; }
+.loader-text-rotator { height: clamp(25px, 4vw, 40px) !important; margin-bottom: clamp(30px, 5vw, 60px) !important; }
+
+/* 5. Sidebar Toggle Fluid Size */
+.theme-toggle-btn {
+  width: clamp(50px, 5vw, 75px) !important;
+  height: clamp(50px, 5vw, 75px) !important;
+  font-size: clamp(24px, 3vw, 36px) !important;
+  top: clamp(15px, 2vw, 30px) !important;
+  right: clamp(15px, 2vw, 30px) !important;
+}
+
+/* 6. Prefers Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================================
+   PREMIUM LOCAL AI CHATBOT
+   ========================================================================= */
+
+.chatbot-container {
+  position: fixed;
+  bottom: clamp(20px, 4vw, 40px);
+  right: clamp(20px, 4vw, 40px);
+  z-index: 9999;
+  font-family: 'Inter', 'Roboto', sans-serif;
+}
+
+/* Floating Action Button */
+.chatbot-fab {
+  width: clamp(56px, 6vw, 64px);
+  height: clamp(56px, 6vw, 64px);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-color), #9013fe);
+  border: none;
+  color: white;
+  font-size: clamp(24px, 3vw, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(14, 165, 233, 0.4);
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.chatbot-fab:hover {
+  transform: scale(1.1);
+}
+.fab-pulse {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent-color);
+  animation: pulseGlow 2s infinite;
+  pointer-events: none;
+}
+@keyframes pulseGlow {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Chat Window */
+.chatbot-window {
+  position: absolute;
+  bottom: 85px;
+  right: 0;
+  width: 380px;
+  height: 550px;
+  background: rgba(18, 18, 18, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform-origin: bottom right;
+  transform: scale(0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+}
+.chatbot-window.active {
+  transform: scale(1);
+  opacity: 1;
+  pointer-events: all;
+}
+@media (max-width: 480px) {
+  .chatbot-window {
+    width: calc(100vw - 40px);
+    right: 0;
+    height: 70vh;
+  }
+}
+
+/* Header */
+.chatbot-header {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.header-avatar {
+  font-size: 32px;
+  background: rgba(14, 165, 233, 0.2);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.header-info h4 {
+  margin: 0;
+  font-size: 16px !important;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+.header-info p {
+  margin: 2px 0;
+  font-size: 12px !important;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+}
+.status-indicator {
+  font-size: 12px;
+  color: #10b981;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.status-indicator .dot {
+  width: 8px; height: 8px;
+  background: #10b981;
+  border-radius: 50%;
+  animation: blink 1.5s infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.close-chat {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--default-color);
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.close-chat:hover { color: var(--accent-color); }
+
+/* Messages Area */
+.chatbot-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  scroll-behavior: smooth;
+}
+.chatbot-messages::-webkit-scrollbar { width: 6px; }
+.chatbot-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+
+/* Message Bubbles */
+.message {
+  max-width: 85%;
+  animation: slideUpFade 0.3s ease forwards;
+}
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.bot-message { align-self: flex-start; }
+.user-message { align-self: flex-end; }
+
+.msg-content {
+  padding: 12px 16px;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+.bot-message .msg-content {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px 18px 18px 4px;
+  color: var(--default-color);
+}
+.user-message .msg-content {
+  background: var(--accent-color);
+  color: white;
+  border-radius: 18px 18px 4px 18px;
+}
+.msg-timestamp {
+  font-size: 10px;
+  color: color-mix(in srgb, var(--default-color), transparent 60%);
+  margin-top: 5px;
+  margin-left: 5px;
+}
+
+/* Typing Indicator */
+.typing-indicator {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px 16px;
+  border-radius: 18px 18px 18px 4px;
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.typing-indicator span {
+  width: 6px; height: 6px;
+  background: var(--default-color);
+  border-radius: 50%;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+/* Suggestion Chips */
+.suggestion-chips {
+  padding: 10px 20px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.suggestion-chips::-webkit-scrollbar { display: none; }
+.chip {
+  background: rgba(14, 165, 233, 0.1);
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.chip:hover {
+  background: var(--accent-color);
+  color: white;
+}
+
+/* Input Area */
+.chatbot-input {
+  padding: 15px 20px;
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+.chatbot-input input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 15px;
+  border-radius: 20px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+.chatbot-input input:focus {
+  border-color: var(--accent-color);
+  background: rgba(255, 255, 255, 0.08);
+}
+.chatbot-input button {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: 0.3s;
+}
+.chatbot-input button:hover {
+  transform: scale(1.1);
+}
